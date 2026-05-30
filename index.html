@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Александра — эксперт по внедрению ИИ. Автоматизация процессов, AI-ассистенты, дизайн с ИИ, создание лендингов.">
+<meta name="keywords" content="искусственный интеллект, AI-консультант, автоматизация бизнеса, ИИ-ассистент, AI дизайн">
+<meta property="og:title" content="Александра — AI Инженер & Дизайнер">
+<meta property="og:description" content="Внедряю искусственный интеллект в бизнес, процессы и цифровые продукты">
+<title>Александра — AI Инженер. Дизайнер. Креатор.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #050508;
+    --deep: #0a0a12;
+    --surface: #0f0f1a;
+    --surface2: #141422;
+    --surface3: #1a1a2e;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.5);
+    --accent-blue: #3b82f6;
+    --accent-violet: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --grad1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    --grad2: linear-gradient(135deg, #06b6d4, #3b82f6);
+    --grad3: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    --glow-blue: rgba(59,130,246,0.15);
+    --glow-violet: rgba(139,92,246,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(59,130,246,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.2s, height 0.2s, border-color 0.2s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Grid background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Noise overlay */
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(5,5,8,0.85);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(20px);
+    padding: 16px 48px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    background: var(--grad1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  /* Sections */
+  section { position: relative; z-index: 2; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+    bottom: 0; left: 100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 100px;
+    padding: 6px 16px 6px 6px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    color: var(--accent-blue);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(64px, 8vw, 108px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+    background: linear-gradient(160deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.4;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-subtitle span {
+    background: var(--grad1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc2 {
+    font-size: 15px;
+    color: rgba(240,240,248,0.35);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .btn-primary {
+    background: var(--grad1);
+    color: white;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255,255,255,0.15), transparent);
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 14px 32px;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* 3D Glass Object */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+    position: relative;
+  }
+
+  .glass-object {
+    width: 380px;
+    height: 380px;
+    position: relative;
+  }
+
+  .glass-sphere {
+    width: 280px;
+    height: 280px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.15) 0%, rgba(59,130,246,0.05) 40%, transparent 70%);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow:
+      inset 0 0 60px rgba(139,92,246,0.1),
+      inset 0 0 120px rgba(59,130,246,0.05),
+      0 0 80px rgba(139,92,246,0.15),
+      0 0 160px rgba(59,130,246,0.1);
+    animation: float 6s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  .glass-sphere::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 40%;
+    height: 25%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.2) 0%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(4px);
+  }
+
+  .glass-sphere::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(59,130,246,0.15), rgba(139,92,246,0.1), rgba(6,182,212,0.15), rgba(59,130,246,0.1), rgba(139,92,246,0.15));
+    animation: spin-slow 12s linear infinite;
+    mix-blend-mode: overlay;
+  }
+
+  .orbit {
+    position: absolute;
+    top: 50%; left: 50%;
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .orbit-1 { width: 320px; height: 320px; animation: spin-orbit 8s linear infinite; }
+  .orbit-2 { width: 360px; height: 360px; animation: spin-orbit 12s linear infinite reverse; border-color: rgba(139,92,246,0.1); }
+
+  .orbit-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px var(--accent-blue);
+  }
+  .orbit-2 .orbit-dot {
+    background: var(--accent-violet);
+    box-shadow: 0 0 8px var(--accent-violet);
+  }
+
+  .float-chip {
+    position: absolute;
+    background: rgba(15,15,26,0.8);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    animation: float 4s ease-in-out infinite;
+  }
+  .float-chip:nth-child(3) { top: 10%; right: 0; animation-delay: -1s; color: var(--accent-cyan); border-color: rgba(6,182,212,0.2); }
+  .float-chip:nth-child(4) { bottom: 20%; left: -10px; animation-delay: -2.5s; color: var(--accent-violet); border-color: rgba(139,92,246,0.2); }
+  .float-chip:nth-child(5) { top: 50%; right: -20px; animation-delay: -0.5s; color: rgba(240,240,248,0.6); }
+
+  .chip-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-12px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes spin-orbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Stats */
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    background: var(--grad1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Section common */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent-blue);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* Services */
+  .services {
+    padding: 120px 0;
+  }
+  .services-header {
+    margin-bottom: 64px;
+  }
+  .services-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--surface2); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background: var(--grad1);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover::before { opacity: 0.03; }
+
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent-blue);
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-arrow {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Cases */
+  .cases { padding: 120px 0; }
+  .cases-header { margin-bottom: 64px; }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .case-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-4px);
+    background: var(--surface2);
+  }
+
+  .case-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: var(--grad1);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .case-card:hover::after { opacity: 0.3; }
+
+  .case-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .tag-blue { background: rgba(59,130,246,0.1); color: var(--accent-blue); }
+  .tag-violet { background: rgba(139,92,246,0.1); color: var(--accent-violet); }
+  .tag-cyan { background: rgba(6,182,212,0.1); color: var(--accent-cyan); }
+  .tag-mix { background: rgba(99,102,241,0.1); color: #818cf8; }
+
+  .case-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .case-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .case-results {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(240,240,248,0.65);
+  }
+  .result-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+
+  .case-num {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  /* Why me */
+  .why {
+    padding: 120px 0;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .why-inner {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .why-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .why-card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .why-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  /* Contact */
+  .contact {
+    padding: 140px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.1) 0%, rgba(139,92,246,0.05) 50%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .contact-title .gradient-text {
+    background: var(--grad1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .contact-sub {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  .tg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #2b5fca, #1e4db7);
+    color: white;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 16px 36px;
+    border-radius: 100px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tg-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255,255,255,0.15), transparent);
+    border-radius: 100px;
+  }
+  .tg-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(59,130,246,0.3); }
+
+  .tg-icon {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    background: var(--grad1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(240,240,248,0.25);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    nav.scrolled { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { order: -1; }
+    .glass-object { width: 260px; height: 260px; }
+    .glass-sphere { width: 190px; height: 190px; }
+    .orbit-1 { width: 230px; height: 230px; }
+    .orbit-2 { width: 260px; height: 260px; }
+    .float-chip { display: none; }
+    .container { padding: 0 20px; }
+    .services { padding: 80px 0; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 32px; }
+    .cases { padding: 80px 0; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .why { padding: 80px 0; }
+    .why-inner { grid-template-columns: 1fr; gap: 48px; }
+    .contact { padding: 100px 0; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-name { font-size: 52px; }
+    .why-cards { grid-template-columns: 1fr; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 2px; }
+
+  /* Selection */
+  ::selection { background: rgba(139,92,246,0.3); color: white; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="noise"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">Александра</div>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#cases">Кейсы</a></li>
+    <li><a href="#why">Почему я</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a href="https://t.me/xranybimbo" class="nav-cta" target="_blank">Написать</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        AI Expert &amp; Creator
+      </div>
+      <h1 class="hero-name">Алексан&shy;дра</h1>
+      <p class="hero-subtitle">
+        Инженер. Дизайнер. <span>Креатор.</span>
+      </p>
+      <p class="hero-desc">
+        Внедряю искусственный интеллект в бизнес, процессы и цифровые продукты. Помогаю компаниям и специалистам использовать возможности AI для автоматизации, повышения эффективности и создания уникальных решений.
+      </p>
+      <p class="hero-desc2">
+        Автоматизация и грамотное делегирование процессов с помощью ИИ позволяет бизнесу сократить издержки, ускорить выполнение задач и освободить время для стратегического развития.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Обсудить проект</a>
+        <a href="#cases" class="btn-secondary">Смотреть кейсы</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">60%</div>
+          <div class="stat-label">Ускорение разработки</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Направления AI</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Потенциал роста</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glass-object">
+        <div class="orbit orbit-1">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit orbit-2">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="glass-sphere"></div>
+        <div class="float-chip">
+          <span class="chip-dot" style="background:var(--accent-cyan)"></span>
+          AI Design
+        </div>
+        <div class="float-chip">
+          <span class="chip-dot" style="background:var(--accent-violet)"></span>
+          Automation
+        </div>
+        <div class="float-chip">
+          <span class="chip-dot" style="background:rgba(240,240,248,0.5)"></span>
+          Neural Networks
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="section-label">Направления</div>
+      <h2 class="section-title">Чем я<br>занимаюсь</h2>
+      <p class="services-desc">Комплексное внедрение AI-решений — от дизайна до автоматизации инженерных процессов.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon" style="background:rgba(59,130,246,0.1)">🎨</div>
+        <h3 class="service-title">Дизайн с внедрением ИИ</h3>
+        <p class="service-desc">Создаю современный визуальный дизайн, используя возможности ИИ для генерации концепций, графики и ускорения процессов разработки. Уникальные визуальные продукты с сокращёнными сроками реализации.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon" style="background:rgba(139,92,246,0.1)">⚙️</div>
+        <h3 class="service-title">Внедрение ИИ в работу инженера</h3>
+        <p class="service-desc">Ежедневно применяю ИИ для диагностики, анализа данных, поиска решений и автоматизации рутины. Годы практики интеграции AI-инструментов в инженерные задачи любой сложности.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon" style="background:rgba(6,182,212,0.1)">🤖</div>
+        <h3 class="service-title">Создание ИИ-ассистентов</h3>
+        <p class="service-desc">Разрабатываю интеллектуальных помощников, которые автоматизируют коммуникацию, консультируют клиентов, обрабатывают заявки и квалифицируют лидов на всех этапах воронки продаж.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon" style="background:rgba(99,102,241,0.1)">🚀</div>
+        <h3 class="service-title">Создание лендингов с ИИ</h3>
+        <p class="service-desc">Разрабатываю продающие лендинги с AI-инструментами для аналитики, проектирования структуры и генерации контента. Быстрый запуск без потери качества, дизайна и конверсии.</p>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="cases-header reveal">
+      <div class="section-label">Портфолио</div>
+      <h2 class="section-title">Кейсы</h2>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-num">01</div>
+        <span class="case-tag tag-blue">AI + Design</span>
+        <h3 class="case-title">AI Design System</h3>
+        <p class="case-desc">Внедрение ИИ в процесс создания визуальных концепций и маркетинговых материалов.</p>
+        <div class="case-results">
+          <div class="result-item">Сокращение времени разработки на 60%</div>
+          <div class="result-item">Повышение скорости согласования</div>
+          <div class="result-item">Масштабируемая дизайн-система</div>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-num">02</div>
+        <span class="case-tag tag-violet">Engineering</span>
+        <h3 class="case-title">AI для инженера</h3>
+        <p class="case-desc">Создание набора AI-инструментов для автоматизации технических процессов сервис-инженера.</p>
+        <div class="case-results">
+          <div class="result-item">Ускорение поиска решений</div>
+          <div class="result-item">Снижение количества ошибок</div>
+          <div class="result-item">Оптимизация ежедневной работы</div>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-3">
+        <div class="case-num">03</div>
+        <span class="case-tag tag-cyan">Sales</span>
+        <h3 class="case-title">AI Sales Assistant</h3>
+        <p class="case-desc">Разработка интеллектуального помощника для обработки заявок и автоматизации продаж.</p>
+        <div class="case-results">
+          <div class="result-item">Автоматизация коммуникации</div>
+          <div class="result-item">Ускорение обработки лидов</div>
+          <div class="result-item">Рост конверсии</div>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-4">
+        <div class="case-num">04</div>
+        <span class="case-tag tag-mix">Dev</span>
+        <h3 class="case-title">AI Landing Factory</h3>
+        <p class="case-desc">Система быстрой разработки лендингов с использованием искусственного интеллекта.</p>
+        <div class="case-results">
+          <div class="result-item">Запуск в несколько раз быстрее</div>
+          <div class="result-item">Снижение затрат на разработку</div>
+          <div class="result-item">Улучшение конверсии</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left reveal">
+        <div class="section-label">Преимущества</div>
+        <h2 class="section-title">Почему<br>выбирают<br>меня</h2>
+        <p style="color:var(--muted); font-size:15px; line-height:1.65; margin-top:20px;">
+          Уникальное сочетание инженерной точности, дизайнерского мышления и глубокой экспертизы в AI-инструментах.
+        </p>
+      </div>
+      <div class="why-cards reveal reveal-delay-1">
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(59,130,246,0.1)">🔧</div>
+          <div class="why-card-title">Инженерный подход</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(139,92,246,0.1)">🎯</div>
+          <div class="why-card-title">Дизайнерское мышление</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(6,182,212,0.1)">🧠</div>
+          <div class="why-card-title">Глубокое понимание AI-инструментов</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(99,102,241,0.1)">⚡</div>
+          <div class="why-card-title">Автоматизация бизнес-процессов</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(16,185,129,0.1)">📈</div>
+          <div class="why-card-title">Работа на результат</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:rgba(245,158,11,0.1)">✨</div>
+          <div class="why-card-title">Современные технологии</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-glow"></div>
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">Сотрудничество</div>
+      <h2 class="contact-title">
+        Давайте создадим<br>
+        <span class="gradient-text">что-то выдающееся</span>
+      </h2>
+      <p class="contact-sub">
+        Открыта для сотрудничества, консультаций и новых проектов.
+      </p>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <a href="https://t.me/xranybimbo" class="tg-btn" target="_blank">
+          <span class="tg-icon">
+            <svg width="14" height="12" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.265 1.165L1.061 9.31c-1.423.57-1.415 1.361-.261 1.714l5.395 1.682 12.479-7.87c.589-.358 1.127-.166.685.229L8.058 15.207l-.399 5.564c.585 0 .844-.268 1.17-.583l2.808-2.729 5.83 4.305c1.075.593 1.847.288 2.115-.997l3.828-18.03c.392-1.57-.597-2.283-1.945-1.572z" fill="white"/>
+            </svg>
+          </span>
+          Связаться в Telegram
+        </a>
+        <span style="font-size:13px; color:var(--muted);">@xranybimbo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Александра</div>
+  <div class="footer-copy">© 2025 — AI Инженер. Дизайнер. Креатор.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card, .case-card, .why-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '48px';
+      ring.style.height = '48px';
+      ring.style.borderColor = 'rgba(139,92,246,0.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.borderColor = 'rgba(59,130,246,0.4)';
+    });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Parallax on hero
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    const sphere = document.querySelector('.glass-sphere');
+    if (sphere) {
+      sphere.style.transform = `translate(-50%, -50%) translate(${x * 0.5}px, ${y * 0.5}px)`;
+    }
+  });
+</script>
+</body>
+</html>
